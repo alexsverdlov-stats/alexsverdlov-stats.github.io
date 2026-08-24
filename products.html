@@ -1,0 +1,109 @@
+<title>Products — Alex Sverdlov, PhD</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="assets/css/style.css">
+
+<body data-page="products">
+<header class="site-header" id="site-header"></header>
+
+<main>
+  <h1 class="page-title">Products</h1>
+  <p class="page-subtitle">End-to-end solutions for drug development problems &mdash; software tools, templates, and playbooks that translate statistical methodology into practice.</p>
+
+  <div class="card">
+    <h3>Incertus.jl <span class="badge open">Published</span></h3>
+
+    <p><strong>Problem it solves:</strong> Off-the-shelf randomization software rarely accommodates 
+    non-standard treatment allocation schemes, leaving trial teams to build and validate bespoke randomization 
+    logic from scratch, with no easy way to confirm its balance, randomness, and operating characteristics 
+    before it's used in an actual study.</p>
+
+    <p><strong>Components delivered:</strong> An open-source Julia package (callable from R) providing a modular 
+    library of &ldquo;building blocks&rdquo; for constructing randomization sequences under arbitrary multi-arm 
+    treatment allocation designs; a Monte Carlo simulation engine for evaluating and comparing operating 
+    characteristics &mdash; allocation balance, randomization variance, predictability &mdash; of any built-in 
+    or user-defined procedure; and an extensible architecture that lets new randomization methods be added 
+    without rewriting the core codebase.</p>
+
+    <p><strong>Status:</strong> Published and publicly available &mdash; methodology and software described in Ryeznik &amp; Sverdlov, &ldquo;Incertus.jl &mdash; The Julia Lego Blocks for Randomized Clinical Trial Designs,&rdquo; arXiv:2407.14248 (2024); ready for use in constructing and validating custom randomization designs.</p>
+
+    <div class="pill-row">
+      <a class="pill" href="https://arxiv.org/abs/2407.14248" target="_blank" rel="noopener">Read the paper (arXiv:2407.14248) &rarr;</a>
+      <a class="pill outline" href="software.html">View on Software page &rarr;</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>CSE-PMx <span class="badge open">Published</span></h3>
+    <p class="section-note">Pharmacometrics-Informed Clinical Scenario Evaluation framework</p>
+
+    <p><strong>Problem it solves:</strong> Designing a pivotal trial for a disease-modifying treatment 
+    in a rare neurological disorder is a very complex task. Due sparse natural history data, 
+    lack validated biomarkers or endpoints, and small, heterogeneous patient populations, many programs
+    get only one adequately powered trial to work with, and no established, systematic way exists to 
+    compare competing design and analysis strategies before committing to one.</p>
+
+    <p><strong>Components delivered:</strong> An in silico evaluation framework and simulation engine 
+    that extends the established Clinical Scenario Evaluation (CSE) methodology with three additions 
+    purpose-built for rare disease trials: a disease progression model for simulating realistic individual 
+    patient trajectories from natural history data, a structured comparison across selected randomization methods 
+    and statistical analysis methods (including nonlinear mixed-effects models alongside conventional 
+    approaches like ANCOVA and MMRM), and an option for randomization-based inference to guard against 
+    spurious findings from time trends in enrollment. 
+    Outputs are scored across statistical (validity, power), logistical (trial duration, cost), 
+    and ethical (patient benefit) performance metrics to support head-to-head, evidence-based design decisions. 
+    The full simulation code is publicly available on GitHub.</p>
+
+    <p><strong>Status:</strong> Published and demonstrated &mdash; described and validated using a rare-disease case study (Autosomal-Recessive Spastic Ataxia Charlevoix-Saguenay, ARSACS) in Ryeznik, Hilgers, Heussen, Comets, Mentr&eacute;, Hendrickx, Karlsson, Hooker, Hamdan, Chen, Sch&uuml;le, Synofzik &amp; Sverdlov, &ldquo;A Pharmacometrics-Informed Trial Simulation Framework for Optimizing Study Designs for Disease-Modifying Treatments in Rare Neurological Disorders,&rdquo; <em>CPT: Pharmacometrics &amp; Systems Pharmacology</em> (2025), open access. Framework is explicitly designed to generalize to other rare disease indications beyond the illustrated example.</p>
+
+    <div class="pill-row">
+      <a class="pill" href="https://ascpt.onlinelibrary.wiley.com/doi/10.1002/psp4.70082" target="_blank" rel="noopener">Read the paper (open access) &rarr;</a>
+      <a class="pill outline" href="https://github.com/yevgenryeznik/cse-pmx" target="_blank" rel="noopener">CSE-PMx on GitHub &rarr;</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>LORDs <span class="badge open">Published</span></h3>
+    <p class="section-note">Locally Optimal Restricted Designs</p>
+
+    <p><strong>Problem it solves:</strong> Most phase I/II dose-finding designs used in practice are adaptive, 
+    simulation-only, and derived by trial and error. There is a lack of analytically grounded, provably efficient 
+    design that jointly accounts for both toxicity and efficacy, respects ethical dose-range constraints 
+    (avoiding overly toxic doses on one end and sub-therapeutic ones on the other), and gives investigators 
+    a rigorous statistical benchmark to evaluate their chosen design against before a study begins. 
+    This gap has become more pressing under the FDA's Project Optimus initiative, which explicitly calls for 
+    dose-optimization designs &mdash; not just MTD-finding ones &mdash; for modern oncology therapies 
+    (targeted agents, ADCs, immunotherapies) where &ldquo;more drug&rdquo; 
+    doesn't always mean &ldquo;more benefit.&rdquo;</p>
+
+    <p><strong>Components delivered:</strong> A family of locally optimal designs (D-optimal and c-optimal) 
+    for phase I/II dose-finding, constructed using a nature-inspired metaheuristic (particle swarm optimization) 
+    chosen specifically because it's gradient-free and can handle the non-differentiable, 
+    multi-constraint objective functions. Originally derived for the widely used continuation-ratio dose&ndash;response model, 
+    the framework was then generalized to the broader class of contingent response models with arbitrary 
+    efficacy/toxicity link functions. The extension work adds a full estimation methodology &mdash; 
+    Firth's penalized-likelihood estimator to handle the small, sparse samples typical of early-phase cohorts 
+    (where standard MLE can fail to exist), with delta-method inference for the resulting target-dose 
+    estimates &mdash; plus a free, no-code R Shiny application that lets investigators build LORDs 
+    for their own dose-response model, dose range, and target-dose thresholds, and verify design 
+    optimality via the General Equivalence Theorem.</p>
+
+    <p><strong>Status:</strong> Published &mdash; Sverdlov, Ryeznik &amp; Wong, &ldquo;LORDs: Locally Optimal Restricted Designs for Phase I/II Dose-Finding Studies,&rdquo; <em>Statistics in Biopharmaceutical Research</em> (2026), DOI: 10.1080/19466315.2025.2581118. A companion paper extending LORDs to general contingent-response models and adding the estimation methodology and R Shiny tool &mdash; Sverdlov, Ryeznik, Mokliachuk &amp; Wong, &ldquo;Utility of Locally Optimal Restricted Designs (LORDs) for Phase I/II Dose Optimization Studies With Contingent Response Models&rdquo; &mdash; is currently under peer review at the same journal; the accompanying R Shiny application is freely available now.</p>
+
+    <div class="pill-row">
+      <a class="pill" href="https://doi.org/10.1080/19466315.2025.2581118" target="_blank" rel="noopener">Read the paper (DOI: 10.1080/19466315.2025.2581118) &rarr;</a>
+      <a class="pill outline" href="publications.html">View related publications &rarr;</a>
+    </div>
+  </div>
+
+  <div class="card-grid">
+    <div class="placeholder-card">
+      <h3>+ Add a new product <span class="badge open">Open</span></h3>
+      <p class="section-note">Add each additional product as its own card (name, problem it solves, components delivered, and status) as they are ready to be described publicly.</p>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer" id="site-footer"></footer>
+<script src="assets/js/site.js"></script>
+</body>
