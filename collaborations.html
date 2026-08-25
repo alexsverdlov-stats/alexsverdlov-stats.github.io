@@ -51,14 +51,44 @@
       <a class="pill" href="https://asa-cellgenetx-wg.github.io" target="_blank" rel="noopener">asa-cellgenetx-wg.github.io &rarr;</a>
     </div>
 
-    <div class="placeholder-card">
-      <h3>+ Add a new collaboration <span class="badge open">Open</span></h3>
-      <p class="section-note">Additional partnerships (e.g., EVIDENCE-RND, future working groups) can be added here as new cards.</p>
+  </div>
+
+  <h2>Get in Touch</h2>
+  <p class="page-subtitle" style="margin-bottom:20px;">Interested in a collaboration, working group, or research partnership? Send a message below.</p>
+
+  <form class="contact-form" id="contact-form">
+    <div class="form-row">
+      <div class="form-group">
+        <label for="cf-first">First Name <span class="req">(required)</span></label>
+        <input type="text" id="cf-first" name="firstName" required>
+      </div>
+      <div class="form-group">
+        <label for="cf-last">Last Name <span class="req">(required)</span></label>
+        <input type="text" id="cf-last" name="lastName" required>
+      </div>
     </div>
 
-  </div>
+    <div class="form-group">
+      <label for="cf-email">Email <span class="req">(required)</span></label>
+      <input type="email" id="cf-email" name="email" required>
+    </div>
+
+    <div class="form-group">
+      <label for="cf-subject">Subject <span class="req">(required)</span></label>
+      <input type="text" id="cf-subject" name="subject" required>
+    </div>
+
+    <div class="form-group">
+      <label for="cf-message">Message <span class="req">(required)</span></label>
+      <textarea id="cf-message" name="message" required></textarea>
+    </div>
+
+    <button type="submit">Submit</button>
+    <p class="form-status" id="cf-status"></p>
+  </form>
 </main>
 
 <footer class="site-footer" id="site-footer"></footer>
 <script src="assets/js/site.js"></script>
+<script src="assets/js/contact.js"></script>
 </body>
